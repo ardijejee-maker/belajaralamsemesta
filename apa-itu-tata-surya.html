@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apa itu Tata Surya</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: radial-gradient(
+          ellipse at bottom,
+          #000010 0%,
+          #000000 100%
+        );
+        font-family: "Poppins", sans-serif;
+        color: white;
+        overflow-x: hidden;
+        padding-bottom: 100px;
+      }
+
+      .stars-twinkle {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .stars-twinkle span {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.6;
+        box-shadow: 0 0 6px white;
+        animation: blink 3s infinite ease-in-out;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .back-button {
+        position: fixed;
+        top: 30px;
+        left: 50px;
+        z-index: 100;
+      }
+
+      .back-button a {
+        color: yellow;
+        text-decoration: none;
+        font-size: 16px;
+        border: 2px solid yellow;
+        padding: 10px 20px;
+        border-radius: 25px;
+        transition: all 0.3s;
+        cursor: pointer;
+        display: inline-block;
+        background: transparent;
+      }
+
+      .back-button a:hover {
+        background: yellow;
+        color: black;
+        transform: scale(1.05);
+      }
+
+      .navbar {
+        position: fixed;
+        top: 30px;
+        right: 50px;
+        z-index: 100;
+        display: flex;
+        gap: 20px;
+      }
+
+      .navbar a {
+        color: yellow;
+        text-decoration: none;
+        font-size: 16px;
+        border: 2px solid yellow;
+        padding: 10px 20px;
+        border-radius: 25px;
+        transition: all 0.3s;
+        cursor: pointer;
+        background: transparent;
+      }
+
+      .navbar a:hover {
+        background: yellow;
+        color: black;
+        transform: scale(1.05);
+      }
+
+      .container {
+        position: relative;
+        max-width: 1000px;
+        margin: 80px auto 0;
+        padding: 0 30px;
+        z-index: 2;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 52px;
+        color: yellow;
+        text-shadow: 0 0 30px yellow, 0 0 50px rgba(255, 255, 0, 0.5);
+        margin-bottom: 20px;
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          text-shadow: 0 0 30px yellow, 0 0 50px rgba(255, 255, 0, 0.5);
+        }
+        50% {
+          text-shadow: 0 0 40px yellow, 0 0 70px rgba(255, 255, 0, 0.7);
+        }
+      }
+
+      .subtitle {
+        text-align: center;
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 60px;
+        font-style: italic;
+      }
+
+      .content-section {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 0, 30, 0.9),
+          rgba(10, 0, 40, 0.85)
+        );
+        border: 2px solid rgba(255, 255, 0, 0.6);
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 30px;
+        box-shadow: 0 0 30px rgba(255, 255, 0, 0.2);
+        transition: 0.3s;
+      }
+
+      .content-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 40px rgba(255, 255, 0, 0.4);
+      }
+
+      .content-section h2 {
+        color: yellow;
+        font-size: 30px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 15px yellow;
+      }
+
+      .content-section p {
+        line-height: 1.9;
+        font-size: 17px;
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: 15px;
+      }
+
+      .highlight {
+        color: #ffd700;
+        font-weight: bold;
+      }
+
+      .fun-fact {
+        background: rgba(255, 215, 0, 0.1);
+        border-left: 4px solid yellow;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 10px;
+      }
+
+      .fun-fact strong {
+        color: yellow;
+        font-size: 18px;
+      }
+
+      .extra-content {
+        margin-top: 40px;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .card {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.03)
+        );
+        border: 2px solid rgba(255, 255, 0, 0.3);
+        border-radius: 20px;
+        padding: 30px;
+        text-align: left;
+        box-shadow: 0 0 20px rgba(255, 255, 0, 0.1);
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 0, 0.1) 0%,
+          transparent 70%
+        );
+        opacity: 0;
+        transition: 0.5s;
+      }
+
+      .card:hover::before {
+        opacity: 1;
+        animation: shine 1.5s infinite;
+      }
+
+      @keyframes shine {
+        0% {
+          transform: translate(-100%, -100%);
+        }
+        100% {
+          transform: translate(100%, 100%);
+        }
+      }
+
+      .card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 0 40px rgba(255, 255, 0, 0.5);
+        border-color: yellow;
+      }
+
+      .card h3 {
+        color: yellow;
+        margin-bottom: 15px;
+        font-size: 24px;
+        text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+      }
+
+      .card p {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.7;
+      }
+
+      .number-badge {
+        display: inline-block;
+        background: yellow;
+        color: black;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 35px;
+        font-weight: bold;
+        margin-right: 10px;
+        font-size: 18px;
+      }
+
+      footer {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 14px;
+        padding: 40px;
+        margin-top: 50px;
+      }
+
+      @media (max-width: 768px) {
+        .back-button {
+          left: 15px;
+          top: 15px;
+        }
+
+        .back-button a {
+          font-size: 14px;
+          padding: 8px 15px;
+        }
+
+        .navbar {
+          right: 15px;
+          top: 15px;
+          gap: 10px;
+        }
+
+        .navbar a {
+          font-size: 14px;
+          padding: 8px 15px;
+        }
+
+        h1 {
+          font-size: 36px;
+          margin-top: 80px;
+        }
+
+        .container {
+          padding: 0 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars-twinkle"></div>
+
+    <div class="back-button">
+      <a href="index.html">← Kembali</a>
+    </div>
+
+    <div class="navbar">
+      <a href="kontak.html">📞 Kontak</a>
+      <a href="biodata.html">Tentang Saya</a>
+    </div>
+
+    <div class="container">
+      <h1>✨ Apa itu Tata Surya? ✨</h1>
+      <p class="subtitle">
+        Jelajahi keajaiban sistem planet kita di luar angkasa
+      </p>
+
+      <div class="content-section">
+        <h2>🌟 Pengertian Tata Surya</h2>
+        <p>
+          Tata Surya adalah <span class="highlight">rumah kosmik</span> kita
+          yang terdiri dari Matahari sebagai pusat dan semua benda langit yang
+          mengelilinginya. Bayangkan sebuah taman bermain raksasa di luar
+          angkasa yang terbentuk
+          <span class="highlight">4,6 miliar tahun</span> yang lalu!
+        </p>
+        <p>
+          Matahari adalah <span class="highlight">"bos besar"</span> yang
+          menguasai 99,86% dari seluruh massa Tata Surya. Gravitasinya yang
+          super kuat membuat semua planet, asteroid, dan komet tetap mengorbit
+          di sekitarnya seperti anak-anak yang berputar mengelilingi
+          tiangerry-go-round.
+        </p>
+
+        <div class="fun-fact">
+          <strong>💡 Fakta Seru:</strong> Seluruh Tata Surya kita sedang melaju
+          mengelilingi pusat galaksi Bima Sakti dengan kecepatan 220 km/detik!
+          Butuh 225 juta tahun untuk satu putaran penuh.
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h2>🪐 Komponen Utama</h2>
+        <p>
+          <span class="number-badge">☀️</span
+          ><strong class="highlight">Matahari</strong> — Bintang raksasa dengan
+          diameter 1,4 juta km dan suhu inti 15 juta derajat! Menyediakan energi
+          untuk seluruh Tata Surya.
+        </p>
+
+        <p>
+          <span class="number-badge">🌍</span
+          ><strong class="highlight">8 Planet</strong> — Merkurius (si kecil
+          panas), Venus (planet neraka), Bumi (rumah kita), Mars (planet merah),
+          Jupiter (raksasa badai), Saturnus (raja cincin), Uranus (si miring),
+          Neptunus (angin tercepat).
+        </p>
+
+        <p>
+          <span class="number-badge">🌙</span
+          ><strong class="highlight">200+ Satelit</strong> — Bulan-bulan yang
+          setia menemani planet. Bulan Bumi mengontrol pasang surut, Io di
+          Jupiter punya 400+ gunung berapi aktif!
+        </p>
+
+        <p>
+          <span class="number-badge">☄️</span
+          ><strong class="highlight">Asteroid & Komet</strong> — Batuan luar
+          angkasa dan bola es raksasa. Komet punya ekor spektakuler sepanjang
+          jutaan kilometer saat mendekati Matahari!
+        </p>
+      </div>
+
+      <div class="extra-content">
+        <h2
+          style="
+            color: yellow;
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 36px;
+            text-shadow: 0 0 20px yellow;
+          "
+        >
+          🌌 Petualangan di Tata Surya
+        </h2>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>🔥 Planet Dalam</h3>
+            <p>
+              <strong>Merkurius:</strong> Planet terkecil dengan suhu
+              gila-gilaan (-173°C malam, 427°C siang)! <br /><br />
+              <strong>Venus:</strong> Planet terpanas (462°C!) dengan hujan asam
+              sulfat. <br /><br />
+              <strong>Bumi:</strong> Satu-satunya planet dengan kehidupan dan
+              air cair! <br /><br />
+              <strong>Mars:</strong> Punya gunung tertinggi di Tata Surya (22
+              km) dan dulunya ada air!
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>🌪️ Planet Luar</h3>
+            <p>
+              <strong>Jupiter:</strong> Planet terbesar! Badai Great Red
+              Spot-nya sudah 350 tahun berlangsung. <br /><br />
+              <strong>Saturnus:</strong> Cincin spektakuler dari miliaran
+              partikel es! <br /><br />
+              <strong>Uranus:</strong> Berputar miring 98 derajat, kutubnya
+              menghadap Matahari. <br /><br />
+              <strong>Neptunus:</strong> Angin tercepat 2.100 km/jam, biru cerah
+              karena metana!
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>🪨 Sabuk Asteroid</h3>
+            <p>
+              Terletak antara Mars dan Jupiter, berisi jutaan batuan sisa
+              pembentukan Tata Surya. Ceres, asteroid terbesar, sekarang
+              dianggap planet kerdil! Sabuk ini seperti "ring of fire" batu di
+              luar angkasa.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>❄️ Sabuk Kuiper</h3>
+            <p>
+              Rumah Pluto dan benda-benda es lainnya di luar Neptunus. Pluto
+              punya 5 bulan dan dulunya dianggap planet ke-9. Wilayah ini penuh
+              misteri yang belum terpecahkan!
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>☁️ Awan Oort</h3>
+            <p>
+              Bagian terluar Tata Surya yang menyimpan TRILIUNAN komet!
+              Membentang hingga 2 tahun cahaya dari Matahari. Komet dari sini
+              butuh ribuan tahun untuk satu orbit!
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>🛸 Eksplorasi Luar Angkasa</h3>
+            <p>
+              Voyager 1 & 2 sudah keluar dari Tata Surya! Rover Perseverance
+              mencari tanda kehidupan di Mars. Misi Cassini mengungkap rahasia
+              Saturnus. Manusia terus menjelajah lebih jauh!
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="content-section"
+          style="margin-top: 40px; text-align: center"
+        >
+          <h2>🎯 Fakta Mengagumkan</h2>
+          <p style="font-size: 18px">
+            🌊 Europa (bulan Jupiter) punya lautan air 2x lebih banyak dari Bumi
+            di bawah es!<br /><br />
+            🌋 Io (bulan Jupiter) adalah tempat paling vulkanik di Tata
+            Surya!<br /><br />
+            💎 Di Saturnus dan Jupiter, ada hujan berlian yang turun dari
+            langit!<br /><br />
+            🏔️ Gunung tertinggi Tata Surya ada di Mars, 3x lipat Everest!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer>✨ © 2025 Petualangan Tata Surya ✨</footer>
+
+    <script>
+      // Bintang berkedip
+      const starsContainer = document.querySelector(".stars-twinkle");
+      for (let i = 0; i < 200; i++) {
+        const star = document.createElement("span");
+        star.style.top = Math.random() * 100 + "%";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        starsContainer.appendChild(star);
+      }
+    </script>
+  </body>
+</html>

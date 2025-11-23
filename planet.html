@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planet-Planet di Tata Surya</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: radial-gradient(
+          ellipse at bottom,
+          #000010 0%,
+          #000000 100%
+        );
+        font-family: "Poppins", sans-serif;
+        color: white;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      .stars-twinkle {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .stars-twinkle span {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.6;
+        box-shadow: 0 0 6px white;
+        animation: blink 3s infinite ease-in-out;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .navbar {
+        position: fixed;
+        top: 30px;
+        right: 50px;
+        z-index: 1000;
+      }
+
+      .navbar a {
+        color: yellow;
+        text-decoration: none;
+        margin-left: 20px;
+        font-size: 16px;
+        border: 1px solid yellow;
+        padding: 8px 18px;
+        border-radius: 10px;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .navbar a:hover {
+        background: yellow;
+        color: black;
+        transform: scale(1.05);
+      }
+
+      .header {
+        text-align: center;
+        padding: 80px 20px 40px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .header h1 {
+        font-size: 48px;
+        color: yellow;
+        text-shadow: 0 0 30px yellow;
+        margin-bottom: 15px;
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          text-shadow: 0 0 20px yellow;
+        }
+        50% {
+          text-shadow: 0 0 40px yellow, 0 0 60px yellow;
+        }
+      }
+
+      .header p {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .planets-container {
+        max-width: 1400px;
+        margin: 50px auto;
+        padding: 0 30px 100px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .planet-card {
+        background: rgba(0, 0, 30, 0.9);
+        border: 2px solid;
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 50px;
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 40px;
+        align-items: center;
+        backdrop-filter: blur(10px);
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .planet-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      }
+
+      .planet-image {
+        width: 100%;
+        height: 300px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .planet-image img {
+        max-width: 100%;
+        max-height: 100%;
+        animation: rotate 60s linear infinite;
+        filter: drop-shadow(0 0 30px currentColor);
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .planet-info h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+        text-shadow: 0 0 20px currentColor;
+      }
+
+      .planet-info .subtitle {
+        font-size: 16px;
+        font-style: italic;
+        opacity: 0.8;
+        margin-bottom: 20px;
+      }
+
+      .planet-info p {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .planet-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 25px;
+      }
+
+      .stat-box {
+        background: rgba(0, 0, 0, 0.5);
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .stat-box strong {
+        color: yellow;
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+
+      .fun-fact {
+        background: rgba(255, 255, 0, 0.1);
+        border-left: 4px solid yellow;
+        padding: 15px 20px;
+        margin-top: 20px;
+        border-radius: 5px;
+      }
+
+      .fun-fact strong {
+        color: yellow;
+        font-size: 16px;
+      }
+
+      /* Warna khusus setiap planet */
+      .mercury {
+        border-color: #8c7853;
+        color: #d4c4a8;
+      }
+      .mercury h2,
+      .mercury .planet-image {
+        color: #8c7853;
+      }
+
+      .venus {
+        border-color: #ffa500;
+        color: #ffd699;
+      }
+      .venus h2,
+      .venus .planet-image {
+        color: #ffa500;
+      }
+
+      .earth {
+        border-color: #4169e1;
+        color: #b3d9ff;
+      }
+      .earth h2,
+      .earth .planet-image {
+        color: #4169e1;
+      }
+
+      .mars {
+        border-color: #cd5c5c;
+        color: #ffb3b3;
+      }
+      .mars h2,
+      .mars .planet-image {
+        color: #cd5c5c;
+      }
+
+      .jupiter {
+        border-color: #daa520;
+        color: #f5deb3;
+      }
+      .jupiter h2,
+      .jupiter .planet-image {
+        color: #daa520;
+      }
+
+      .saturn {
+        border-color: #f4a460;
+        color: #ffe4b3;
+      }
+      .saturn h2,
+      .saturn .planet-image {
+        color: #f4a460;
+      }
+
+      .uranus {
+        border-color: #40e0d0;
+        color: #b3f0e6;
+      }
+      .uranus h2,
+      .uranus .planet-image {
+        color: #40e0d0;
+      }
+
+      .neptune {
+        border-color: #4169e1;
+        color: #b3d9ff;
+      }
+      .neptune h2,
+      .neptune .planet-image {
+        color: #4169e1;
+      }
+
+      @media (max-width: 968px) {
+        .planet-card {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .planet-image {
+          height: 250px;
+        }
+      }
+
+      .back-btn {
+        position: fixed;
+        top: 30px;
+        left: 50px;
+        background: transparent;
+        color: yellow;
+        padding: 12px 25px;
+        border-radius: 30px;
+        border: 2px solid yellow;
+        text-decoration: none;
+        font-weight: normal;
+        font-size: 16px;
+        box-shadow: none;
+        transition: all 0.3s;
+        z-index: 1000;
+      }
+
+      .back-btn:hover {
+        background: yellow;
+        color: black;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars-twinkle"></div>
+
+    <a href="index.html" class="back-btn">⬅ Kembali ke Beranda</a>
+
+    <div class="navbar">
+      <a href="kontak.html">📞 Kontak</a>
+      <a href="biodata.html">Tentang Saya</a>
+    </div>
+
+    <div class="header">
+      <h1>🪐 Planet-Planet di Tata Surya</h1>
+      <p>
+        Jelajahi 8 planet menakjubkan yang mengelilingi Matahari kita. Setiap
+        planet memiliki karakteristik unik dan keindahan tersendiri!
+      </p>
+    </div>
+
+    <div class="planets-container">
+      <!-- MERKURIUS -->
+      <div class="planet-card mercury">
+        <div class="planet-image">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Mercury_in_color_-_Prockter07-edit1.jpg"
+            alt="Merkurius"
+          />
+        </div>
+        <div class="planet-info">
+          <h2>☿ Merkurius</h2>
+          <p class="subtitle">Planet Terdekat dengan Matahari</p>
+          <p>
+            Merkurius adalah planet terkecil di tata surya dan yang paling dekat
+            dengan Matahari. Permukaannya penuh dengan kawah-kawah akibat
+            tumbukan asteroid, mirip dengan Bulan. Meskipun sangat panas di
+            siang hari, suhu malam hari bisa sangat dingin karena tidak memiliki
+            atmosfer yang dapat menahan panas.
+          </p>
+
+          <div class="planet-stats">
+            <div class="stat-box">
+              <strong>📏 Diameter</strong>
+              4.879 km
+            </div>
+            <div class="stat-box">
+              <strong>🌡️ Suhu</strong>
+              -173°C hingga 427°C
+            </div>
+            <div class="stat-box">
+              <strong>⏱️ 1 Hari</strong>
+              59 hari Bumi
+            </div>
+            <div class="stat-box">
+              <strong>🔄 1 Tahun</strong>
+              88 hari Bumi
+            </div>
+          </div>
+
+          <div class="fun-fact">
+            <strong>💡 Fakta Menarik:</strong> Merkurius berputar sangat lambat
+            pada porosnya, sehingga satu hari di Merkurius lebih panjang dari
+            satu tahunnya!
+          </div>
+        </div>
+      </div>
+
+      <!-- VENUS -->
+      <div class="planet-card venus">
+        <div class="planet-image">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg"
+            alt="Venus"
+          />
+        </div>
+        <div class="planet-info">
+          <h2>♀ Venus</h2>
+          <p class="subtitle">Planet Terpanas di Tata Surya</p>
+          <p>
+            Venus sering disebut planet kembar Bumi karena ukurannya yang hampir
+            sama. Namun, Venus adalah planet terpanas di tata surya dengan suhu
+            permukaan mencapai 462°C! Atmosfernya yang tebal terdiri dari karbon
+            dioksida dan awan asam sulfat yang menciptakan efek rumah kaca
+            ekstrem. Venus terlihat sangat terang di langit dan sering disebut
+            sebagai "Bintang Fajar" atau "Bintang Senja".
+          </p>
+
+          <div class="planet-stats">
+            <div class="stat-box">
+              <strong>📏 Diameter</strong>
+              12.104 km
+            </div>
+            <div class="stat-box">
+              <strong>🌡️ Suhu</strong>
+              462°C (konstan)
+            </div>
+            <div class="stat-box">
+              <strong>⏱️ 1 Hari</strong>
+              243 hari Bumi
+            </div>
+            <div class="stat-box">
+              <strong>🔄 1 Tahun</strong>
+              225 hari Bumi
+            </div>
+          </div>
+
+          <div class="fun-fact">
+            <strong>💡 Fakta Menarik:</strong> Venus berputar terbalik
+            (retrograde) dibanding planet lain, sehingga Matahari terbit dari
+            barat dan terbenam di timur!
+          </div>
+        </div>
+      </div>
+
+      <!-- BUMI -->
+      <div class="planet-card earth">
+        <div class="planet-image">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg"
+            alt="Bumi"
+          />
+        </div>
+        <div class="planet-info">
+          <h2>🌍 Bumi</h2>
+          <p class="subtitle">Planet Rumah Kita</p>
+          <p>
+            Bumi adalah satu-satunya planet yang diketahui memiliki kehidupan.
+            Sekitar 71% permukaannya tertutup air, yang membuatnya tampak biru
+            dari luar angkasa. Bumi memiliki atmosfer yang melindungi kita dari
+            radiasi berbahaya dan mempertahankan suhu yang nyaman untuk
+            kehidupan. Bulan yang mengorbit Bumi menyebabkan terjadinya pasang
+            surut air laut.
+          </p>
+
+          <div class="planet-stats">
+            <div class="stat-box">
+              <strong>📏 Diameter</strong>
+              12.742 km
+            </div>
+            <div class="stat-box">
+              <strong>🌡️ Suhu Rata-rata</strong>
+              15°C
+            </div>
+            <div class="stat-box">
+              <strong>⏱️ 1 Hari</strong>
+              24 jam
+            </div>
+            <div class="stat-box">
+              <strong>🔄 1 Tahun</strong>
+              365,25 hari
+            </div>
+          </div>
+
+          <div class="fun-fact">
+            <strong>💡 Fakta Menarik:</strong> Bumi adalah satu-satunya planet
+            yang tidak dinamai dari dewa atau dewi Romawi atau Yunani!
+          </div>
+        </div>
+      </div>
+
+      <!-- MARS -->
+      <div class="planet-card mars">
+        <div class="planet-image">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg"
+            alt="Mars"
+          />
+        </div>
+        <div class="planet-info">
+          <h2>♂ Mars</h2>
+          <p class="subtitle">Planet Merah</p>
+          <p>
+            Mars dijuluki Planet Merah karena warna permukaannya yang kemerahan
+            akibat kandungan besi oksida (karat). Mars memiliki gunung berapi
+            terbesar di tata surya yaitu Olympus Mons setinggi 22 km! Planet ini
+            juga memiliki lembah terdalam bernama Valles Marineris. Para ilmuwan
+            terus mencari tanda-tanda kehidupan di Mars karena bukti adanya air
+            di masa lalu.
+          </p>
+
+          <div class="planet-stats">
+            <div class="stat-box">
+              <strong>📏 Diameter</strong>
+              6.779 km
+            </div>
+            <div class="stat-box">
+              <strong>🌡️ Suhu</strong>
+              -87°C hingga -5°C
+            </div>
+            <div class="stat-box">
+              <strong>⏱️ 1 Hari</strong>
+              24,6 jam
+            </div>
+            <div class="stat-box">
+              <strong>🔄 1 Tahun</strong>
+              687 hari Bumi
+            </div>
+          </div>
+
+          <div class="fun-fact">
+            <strong>💡 Fakta Menarik:</strong> Mars memiliki dua bulan kecil
+            bernama Phobos dan Deimos yang kemungkinan adalah asteroid yang
+            tertangkap gravitasi Mars!
+          </div>
+        </div>
+      </div>
+
+      <!-- JUPITER -->
+      <div class="planet-card jupiter">
+        <div class="planet-image">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Jupiter_and_its_shrunken_Great_Red_Spot.jpg"
+            alt="Jupiter"
+          />
+        </div>
+        <div class="planet-info">
+          <h2>♃ Jupiter</h2>
+          <p class="subtitle">Raksasa Gas Terbesar</p>
+          <p>
+            Jupiter adalah planet terbesar di tata surya dengan massa 2,5 kali
+            gabungan semua planet lainnya! Planet ini adalah raksasa gas yang
+            terbuat dari hidrogen dan helium. Badai terbesar di Jupiter, yang
+            disebut Bintik Merah Besar (Great Red Spot), adalah badai yang telah
+            berlangsung selama lebih dari 300 tahun dan ukurannya lebih besar
+            dari Bumi! Jupiter memiliki 95 bulan yang diketahui, termasuk
+            Ganymede yang merupakan bulan terbesar di tata surya.
+          </p>
+
+          <div class="planet-stats">
+            <div class="stat-box">
+              <strong>📏 Diameter</strong>
+              139.820 km
+            </div>
+            <div class="stat-box">
+              <strong>🌡️ Suhu Awan</strong>
+              -145°C
+            </div>
+            <div class="stat-box">
+              <strong>⏱️ 1 Hari</strong>
+              9,9 jam
+            </div>
+            <div class="stat-box">
+              <strong>🔄 1 Tahun</strong>
+              12 tahun Bumi
+            </div>
+          </div>
+
+          <div class="fun-fact">
+            <strong>💡 Fakta Menarik:</strong> Jupiter berputar sangat cepat
+            sehingga bentuknya sedikit gepeng. Satu hari di Jupiter hanya 10
+            jam!
+          </div>
+        </div>
+      </div>
+
+      <!-- SATURNUS -->
+      <div class="planet-card saturn">
+        <div class="planet-image">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg"
+            alt="Saturnus"
+          />
+        </div>
+        <div class="planet-info">
+          <h2>♄ Saturnus</h2>
+          <p class="subtitle">Planet dengan Cincin Menakjubkan</p>
+          <p>
+            Saturnus terkenal dengan cincin spektakulernya yang terbuat dari
+            miliaran potongan es dan batuan yang mengorbit planet. Cincin ini
+            sangat lebar (mencapai 282.000 km) namun sangat tipis (hanya sekitar
+            10 meter)! Saturnus adalah planet raksasa gas kedua terbesar dan
+            densitasnya sangat rendah sehingga bisa mengapung di air jika ada
+            lautan yang cukup besar. Saturnus memiliki 146 bulan, termasuk Titan
+            yang memiliki atmosfer tebal.
+          </p>
+
+          <div class="planet-stats">
+            <div class="stat-box">
+              <strong>📏 Diameter</strong>
+              116.460 km
+            </div>
+            <div class="stat-box">
+              <strong>🌡️ Suhu Awan</strong>
+              -178°C
+            </div>
+            <div class="stat-box">
+              <strong>⏱️ 1 Hari</strong>
+              10,7 jam
+            </div>
+            <div class="stat-box">
+              <strong>🔄 1 Tahun</strong>
+              29 tahun Bumi
+            </div>
+          </div>
+
+          <div class="fun-fact">
+            <strong>💡 Fakta Menarik:</strong> Saturnus adalah planet dengan
+            densitas terendah di tata surya - lebih ringan dari air!
+          </div>
+        </div>
+      </div>
+
+      <!-- URANUS -->
+      <div class="planet-card uranus">
+        <div class="planet-image">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg"
+            alt="Uranus"
+          />
+        </div>
+        <div class="planet-info">
+          <h2>⛢ Uranus</h2>
+          <p class="subtitle">Planet yang Berguling Miring</p>
+          <p>
+            Uranus adalah planet yang sangat unik karena berputar dengan sumbu
+            miring hampir 98 derajat, seolah-olah berguling di orbitnya! Ini
+            mungkin disebabkan oleh tabrakan besar di masa lalu. Uranus adalah
+            raksasa es yang tersusun dari air, metana, dan amonia. Warna biru
+            kehijauannya berasal dari metana di atmosfernya. Uranus memiliki 13
+            cincin yang sangat redup dan 28 bulan yang diketahui.
+          </p>
+
+          <div class="planet-stats">
+            <div class="stat-box">
+              <strong>📏 Diameter</strong>
+              50.724 km
+            </div>
+            <div class="stat-box">
+              <strong>🌡️ Suhu Awan</strong>
+              -224°C
+            </div>
+            <div class="stat-box">
+              <strong>⏱️ 1 Hari</strong>
+              17,2 jam
+            </div>
+            <div class="stat-box">
+              <strong>🔄 1 Tahun</strong>
+              84 tahun Bumi
+            </div>
+          </div>
+
+          <div class="fun-fact">
+            <strong>💡 Fakta Menarik:</strong> Karena kemiringannya yang
+            ekstrem, kutub Uranus mengalami siang dan malam yang masing-masing
+            berlangsung 42 tahun Bumi!
+          </div>
+        </div>
+      </div>
+
+      <!-- NEPTUNUS -->
+      <div class="planet-card neptune">
+        <div class="planet-image">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/6/63/Neptune_-_Voyager_2_%2829347980845%29_flatten_crop.jpg"
+            alt="Neptunus"
+          />
+        </div>
+        <div class="planet-info">
+          <h2>♆ Neptunus</h2>
+          <p class="subtitle">Planet Terjauh dan Berangin</p>
+          <p>
+            Neptunus adalah planet terjauh dari Matahari dan memiliki angin
+            terkuat di tata surya dengan kecepatan mencapai 2.100 km/jam! Planet
+            ini berwarna biru tua yang indah karena metana di atmosfernya
+            menyerap cahaya merah. Neptunus memiliki badai besar yang disebut
+            Great Dark Spot yang ukurannya sebesar Bumi. Planet ini juga
+            memiliki 16 bulan, termasuk Triton yang merupakan bulan terbesar dan
+            memiliki geyser nitrogen.
+          </p>
+
+          <div class="planet-stats">
+            <div class="stat-box">
+              <strong>📏 Diameter</strong>
+              49.244 km
+            </div>
+            <div class="stat-box">
+              <strong>🌡️ Suhu Awan</strong>
+              -214°C
+            </div>
+            <div class="stat-box">
+              <strong>⏱️ 1 Hari</strong>
+              16,1 jam
+            </div>
+            <div class="stat-box">
+              <strong>🔄 1 Tahun</strong>
+              165 tahun Bumi
+            </div>
+          </div>
+
+          <div class="fun-fact">
+            <strong>💡 Fakta Menarik:</strong> Neptunus ditemukan melalui
+            perhitungan matematika sebelum diamati secara langsung -
+            satu-satunya planet yang ditemukan dengan cara ini!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Efek bintang kelap-kelip
+      const starsContainer = document.querySelector(".stars-twinkle");
+      for (let i = 0; i < 150; i++) {
+        const star = document.createElement("span");
+        star.style.top = Math.random() * 100 + "%";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        starsContainer.appendChild(star);
+      }
+
+      // Animasi scroll smooth untuk card
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".planet-card").forEach((card) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(50px)";
+        card.style.transition = "all 0.6s ease";
+        observer.observe(card);
+      });
+    </script>
+  </body>
+</html>

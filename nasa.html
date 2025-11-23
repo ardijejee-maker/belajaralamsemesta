@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apa itu NASA</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: radial-gradient(
+          ellipse at bottom,
+          #000010 0%,
+          #000000 100%
+        );
+        overflow-y: auto;
+        overflow-x: hidden;
+        font-family: "Poppins", sans-serif;
+        color: white;
+        min-height: 100vh;
+        padding-bottom: 50px;
+      }
+
+      .stars-twinkle {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .stars-twinkle span {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.6;
+        box-shadow: 0 0 6px white;
+        animation: blink 3s infinite ease-in-out;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .back-button {
+        position: fixed;
+        top: 30px;
+        left: 50px;
+        z-index: 100;
+        background: transparent;
+        border: 2px solid yellow;
+        padding: 10px 20px;
+        border-radius: 25px;
+        color: yellow;
+        text-decoration: none;
+        font-size: 16px;
+        transition: all 0.3s;
+      }
+
+      .back-button:hover {
+        background: yellow;
+        color: black;
+        transform: scale(1.05);
+      }
+
+      .navbar {
+        position: fixed;
+        top: 30px;
+        right: 50px;
+        z-index: 1000;
+        display: flex;
+        gap: 20px;
+      }
+
+      .navbar a {
+        color: yellow;
+        text-decoration: none;
+        font-size: 16px;
+        border: 2px solid yellow;
+        padding: 10px 20px;
+        border-radius: 25px;
+        transition: all 0.3s;
+        cursor: pointer;
+        background: transparent;
+      }
+
+      .navbar a:hover {
+        background: yellow;
+        color: black;
+        transform: scale(1.05);
+      }
+
+      .container {
+        position: relative;
+        max-width: 1200px;
+        margin: 120px auto 0;
+        padding: 0 30px;
+        z-index: 2;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 48px;
+        color: yellow;
+        text-shadow: 0 0 25px yellow;
+        margin-bottom: 20px;
+      }
+
+      .nasa-logo {
+        display: block;
+        width: 200px;
+        margin: 0 auto 40px;
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
+      }
+
+      .content-section {
+        background: rgba(0, 0, 30, 0.7);
+        border: 2px solid rgba(255, 255, 0, 0.5);
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(255, 255, 0, 0.2);
+        transition: all 0.3s;
+      }
+
+      .content-section:hover {
+        border-color: yellow;
+        box-shadow: 0 0 30px rgba(255, 255, 0, 0.4);
+      }
+
+      h2 {
+        color: yellow;
+        font-size: 28px;
+        margin-bottom: 15px;
+        text-shadow: 0 0 10px yellow;
+      }
+
+      h3 {
+        color: #ffed4e;
+        font-size: 22px;
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+
+      p {
+        line-height: 1.8;
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 15px;
+      }
+
+      ul {
+        margin-left: 25px;
+        margin-bottom: 15px;
+      }
+
+      li {
+        margin-bottom: 10px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .highlight-box {
+        background: rgba(255, 255, 0, 0.1);
+        border-left: 4px solid yellow;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 5px;
+      }
+
+      .mission-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .mission-card {
+        background: rgba(0, 0, 50, 0.6);
+        border: 1px solid rgba(255, 255, 0, 0.3);
+        border-radius: 15px;
+        padding: 20px;
+        transition: all 0.3s;
+      }
+
+      .mission-card:hover {
+        transform: translateY(-5px);
+        border-color: yellow;
+        box-shadow: 0 5px 20px rgba(255, 255, 0, 0.3);
+      }
+
+      .mission-card h4 {
+        color: yellow;
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      strong {
+        color: yellow;
+      }
+
+      footer {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+        margin-top: 50px;
+      }
+
+      .info-box-right {
+        position: fixed;
+        right: 30px;
+        top: 120px;
+        width: 320px;
+        background: rgba(0, 0, 20, 0.9);
+        border: 3px solid yellow;
+        border-radius: 20px;
+        padding: 25px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 30px rgba(255, 255, 0, 0.3);
+        z-index: 50;
+        max-height: calc(100vh - 150px);
+        overflow-y: auto;
+      }
+
+      .info-box-right h3 {
+        color: yellow;
+        font-size: 24px;
+        text-align: center;
+        margin-bottom: 15px;
+        text-shadow: 0 0 15px yellow;
+      }
+
+      .intro-text {
+        font-size: 14px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        padding: 15px;
+        background: rgba(255, 255, 0, 0.05);
+        border-radius: 10px;
+        border-left: 3px solid rgba(255, 255, 0, 0.5);
+        transition: all 0.3s;
+      }
+
+      .info-item:hover {
+        background: rgba(255, 255, 0, 0.1);
+        border-left-color: yellow;
+        transform: translateX(-5px);
+      }
+
+      .info-item .icon {
+        font-size: 30px;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+
+      .info-item .info-content {
+        font-size: 14px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .info-item strong {
+        display: block;
+        color: yellow;
+        font-size: 16px;
+        margin-bottom: 5px;
+      }
+
+      .explore-button {
+        display: block;
+        width: 100%;
+        padding: 15px 20px;
+        background: linear-gradient(
+          135deg,
+          #ffeb3b 0%,
+          #ffd700 50%,
+          #ffc107 100%
+        );
+        color: #000;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 30px;
+        font-weight: bold;
+        font-size: 16px;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4),
+          0 0 30px rgba(255, 235, 59, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        border: 2px solid rgba(255, 235, 59, 0.5);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .explore-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .explore-button:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6),
+          0 0 40px rgba(255, 235, 59, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        background: linear-gradient(
+          135deg,
+          #ffd700 0%,
+          #ffeb3b 50%,
+          #ffd700 100%
+        );
+        border-color: rgba(255, 235, 59, 0.8);
+      }
+
+      .explore-button:hover::before {
+        left: 100%;
+      }
+
+      .explore-button:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      .info-box-right::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .info-box-right::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+      }
+
+      .info-box-right::-webkit-scrollbar-thumb {
+        background: yellow;
+        border-radius: 10px;
+      }
+
+      .info-box-right::-webkit-scrollbar-thumb:hover {
+        background: #ffd700;
+      }
+
+      @media (max-width: 1400px) {
+        .info-box-right {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 15px;
+          margin-top: 100px;
+        }
+
+        .back-button {
+          left: 15px;
+          top: 15px;
+          font-size: 14px;
+          padding: 8px 15px;
+        }
+
+        .navbar {
+          right: 15px;
+          top: 15px;
+          gap: 10px;
+        }
+
+        .navbar a {
+          font-size: 14px;
+          padding: 8px 15px;
+        }
+
+        h1 {
+          font-size: 32px;
+        }
+
+        .nasa-logo {
+          width: 150px;
+        }
+
+        .mission-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars-twinkle"></div>
+
+    <a href="index.html" class="back-button">← Kembali</a>
+
+    <div class="navbar">
+      <a href="kontak.html">📞 Kontak</a>
+      <a href="biodata.html">Tentang Saya</a>
+    </div>
+
+    <div class="container">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg"
+        alt="Logo NASA"
+        class="nasa-logo"
+      />
+      <h1>Apa itu NASA?</h1>
+
+      <div class="content-section">
+        <h2>📡 Pengenalan NASA</h2>
+        <p>
+          <strong>NASA (National Aeronautics and Space Administration)</strong>
+          adalah badan antariksa milik pemerintah Amerika Serikat yang
+          bertanggung jawab atas program luar angkasa sipil, penelitian
+          aeronautika, dan penelitian antariksa. NASA didirikan pada
+          <strong>29 Juli 1958</strong>, menggantikan NACA (National Advisory
+          Committee for Aeronautics).
+        </p>
+        <div class="highlight-box">
+          <p>
+            <strong>Motto NASA:</strong> "For the Benefit of All" (Untuk
+            Kepentingan Semua)
+          </p>
+          <p>
+            <strong>Markas Besar:</strong> Washington, D.C., Amerika Serikat
+          </p>
+          <p><strong>Administrator:</strong> Bill Nelson (2025)</p>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h2>🎯 Tujuan dan Misi NASA</h2>
+        <p>NASA memiliki beberapa tujuan utama dalam menjalankan misinya:</p>
+        <ul>
+          <li>
+            <strong>Eksplorasi Luar Angkasa:</strong> Menjelajahi planet, bulan,
+            asteroid, dan objek langit lainnya untuk memahami asal-usul dan
+            evolusi tata surya
+          </li>
+          <li>
+            <strong>Penelitian Ilmiah:</strong> Melakukan penelitian tentang
+            Bumi, iklim, cuaca luar angkasa, dan fenomena kosmik
+          </li>
+          <li>
+            <strong>Pengembangan Teknologi:</strong> Mengembangkan teknologi
+            kedirgantaraan dan antariksa yang dapat dimanfaatkan untuk kehidupan
+            sehari-hari
+          </li>
+          <li>
+            <strong>Eksplorasi Manusia:</strong> Mengirim astronaut ke luar
+            angkasa dan mempersiapkan misi berawak ke Mars
+          </li>
+          <li>
+            <strong>Kolaborasi Internasional:</strong> Bekerja sama dengan badan
+            antariksa negara lain untuk misi bersama
+          </li>
+        </ul>
+      </div>
+
+      <div class="content-section">
+        <h2>🚀 Program dan Misi Terkenal NASA</h2>
+
+        <div class="mission-grid">
+          <div class="mission-card">
+            <h4>🌕 Program Apollo (1961-1972)</h4>
+            <p>
+              Program pendaratan manusia pertama di Bulan.
+              <strong>Apollo 11</strong> berhasil mendaratkan Neil Armstrong dan
+              Buzz Aldrin di Bulan pada 20 Juli 1969.
+            </p>
+          </div>
+
+          <div class="mission-card">
+            <h4>🛰️ Program Space Shuttle (1981-2011)</h4>
+            <p>
+              Pesawat ulang-alik yang dapat digunakan berulang kali untuk
+              membawa astronaut dan kargo ke orbit rendah Bumi.
+            </p>
+          </div>
+
+          <div class="mission-card">
+            <h4>🔭 Teleskop Hubble (1990-sekarang)</h4>
+            <p>
+              Teleskop luar angkasa yang memberikan gambar luar biasa tentang
+              alam semesta dan membantu penemuan ilmiah penting.
+            </p>
+          </div>
+
+          <div class="mission-card">
+            <h4>🔴 Mars Rover (1997-sekarang)</h4>
+            <p>
+              Serangkaian robot penjelajah Mars termasuk Sojourner, Spirit,
+              Opportunity, Curiosity, dan Perseverance yang meneliti permukaan
+              Mars.
+            </p>
+          </div>
+
+          <div class="mission-card">
+            <h4>🌌 Teleskop James Webb (2021-sekarang)</h4>
+            <p>
+              Teleskop luar angkasa tercanggih yang dapat melihat galaksi paling
+              jauh dan awal alam semesta.
+            </p>
+          </div>
+
+          <div class="mission-card">
+            <h4>🛸 Program Voyager (1977-sekarang)</h4>
+            <p>
+              Wahana antariksa Voyager 1 dan 2 yang telah menjelajahi tata surya
+              luar dan memasuki ruang antarbintang.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h2>🏗️ Pusat-Pusat Penelitian NASA</h2>
+        <p>
+          NASA memiliki berbagai pusat penelitian dan fasilitas di seluruh
+          Amerika Serikat:
+        </p>
+        <ul>
+          <li>
+            <strong>Kennedy Space Center (Florida):</strong> Pusat peluncuran
+            roket dan wahana antariksa
+          </li>
+          <li>
+            <strong>Johnson Space Center (Texas):</strong> Pusat pelatihan
+            astronaut dan kontrol misi berawak
+          </li>
+          <li>
+            <strong>Jet Propulsion Laboratory (California):</strong> Pusat
+            pengembangan wahana robotik dan misi planet
+          </li>
+          <li>
+            <strong>Marshall Space Flight Center (Alabama):</strong> Pusat
+            pengembangan sistem propulsi roket
+          </li>
+          <li>
+            <strong>Ames Research Center (California):</strong> Pusat penelitian
+            aeronautika dan teknologi informasi
+          </li>
+          <li>
+            <strong>Goddard Space Flight Center (Maryland):</strong> Pusat
+            pengembangan satelit dan instrumen ilmiah
+          </li>
+        </ul>
+      </div>
+
+      <div class="content-section">
+        <h2>🌍 Kontribusi NASA untuk Kehidupan Sehari-hari</h2>
+        <p>
+          Teknologi yang dikembangkan NASA telah banyak digunakan dalam
+          kehidupan sehari-hari:
+        </p>
+
+        <h3>Teknologi Medis</h3>
+        <ul>
+          <li>Alat pencitraan medis seperti CAT scan dan MRI</li>
+          <li>Termometer inframerah untuk mengukur suhu tubuh</li>
+          <li>Teknologi anggota tubuh prostetik</li>
+        </ul>
+
+        <h3>Teknologi Komunikasi</h3>
+        <ul>
+          <li>Satelit komunikasi untuk TV, telepon, dan internet</li>
+          <li>GPS (Global Positioning System)</li>
+          <li>Teknologi kamera digital</li>
+        </ul>
+
+        <h3>Kehidupan Sehari-hari</h3>
+        <ul>
+          <li>Busa memori (memory foam) untuk kasur dan bantal</li>
+          <li>Filter air portabel</li>
+          <li>Pakaian tahan api untuk petugas pemadam kebakaran</li>
+          <li>Alat pembersih udara</li>
+          <li>Sepatu olahraga dengan teknologi peredam kejut</li>
+        </ul>
+      </div>
+
+      <div class="content-section">
+        <h2>🔮 Program Masa Depan NASA</h2>
+
+        <h3>Program Artemis</h3>
+        <p>
+          NASA merencanakan untuk mengirim manusia kembali ke Bulan melalui
+          <strong>Program Artemis</strong>. Tujuannya adalah mendirikan
+          pangkalan permanen di Bulan sebagai batu loncatan untuk misi berawak
+          ke Mars.
+        </p>
+
+        <h3>Misi ke Mars</h3>
+        <p>
+          NASA menargetkan untuk mengirim astronaut ke Mars pada tahun 2030-an.
+          Persiapan meliputi pengembangan teknologi sistem pendukung kehidupan,
+          kendaraan luar angkasa, dan habitat Mars.
+        </p>
+
+        <h3>Eksplorasi Europa dan Titan</h3>
+        <p>
+          NASA merencanakan misi untuk menjelajahi Europa (bulan Jupiter) dan
+          Titan (bulan Saturnus) yang diyakini memiliki lautan di bawah
+          permukaan es mereka dan berpotensi mendukung kehidupan.
+        </p>
+
+        <div class="highlight-box">
+          <p>
+            <strong>💡 Tahukah Anda?</strong> NASA bekerja sama dengan SpaceX,
+            Blue Origin, dan perusahaan swasta lainnya untuk mengembangkan
+            teknologi luar angkasa dan mengurangi biaya peluncuran.
+          </p>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h2>👨‍🚀 Fakta Menarik tentang NASA</h2>
+        <ul>
+          <li>
+            NASA memiliki lebih dari 18.000 karyawan di seluruh Amerika Serikat
+          </li>
+          <li>Budget NASA tahun 2025 sekitar $25,4 miliar</li>
+          <li>
+            NASA telah meluncurkan lebih dari 200 misi berawak ke luar angkasa
+          </li>
+          <li>
+            International Space Station (ISS) adalah proyek kolaborasi NASA
+            dengan Rusia, Eropa, Jepang, dan Kanada
+          </li>
+          <li>
+            NASA menerbitkan semua gambar dan data penelitiannya secara gratis
+            untuk publik
+          </li>
+          <li>Lebih dari 350 astronaut telah bertugas untuk NASA sejak 1959</li>
+        </ul>
+      </div>
+
+      <footer>© 2025 Sistem Tata Surya Interaktif - Halaman NASA</footer>
+    </div>
+
+    <!-- Info Box Kanan -->
+    <div class="info-box-right">
+      <h3>🌌 Sistem Tata Surya</h3>
+      <p class="intro-text">
+        Sistem Tata Surya kita adalah rumah bagi berbagai objek langit yang
+        menakjubkan!
+      </p>
+
+      <div class="info-item">
+        <div class="icon">☀️</div>
+        <div class="info-content">
+          <strong>1 Matahari</strong> — Bintang raksasa dengan diameter 1,4 juta
+          km dan suhu inti 15 juta derajat! Menyediakan energi untuk seluruh
+          Tata Surya.
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="icon">🌍</div>
+        <div class="info-content">
+          <strong>8 Planet</strong> — Merkurius (si kecil panas), Venus (planet
+          neraka), Bumi (rumah kita), Mars (planet merah), Jupiter (raksasa
+          badai), Saturnus (raja cincin), Uranus (si miring), Neptunus (angin
+          tercepat).
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="icon">🌙</div>
+        <div class="info-content">
+          <strong>200+ Satelit</strong> — Bulan-bulan yang setia menemani
+          planet. Bulan Bumi mengontrol pasang surut, Io di Jupiter punya 400+
+          gunung berapi aktif!
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="icon">☄️</div>
+        <div class="info-content">
+          <strong>Asteroid & Komet</strong> — Batuan luar angkasa dan bola es
+          raksasa. Komet punya ekor spektakuler sepanjang jutaan kilometer saat
+          mendekati Matahari!
+        </div>
+      </div>
+
+      <a href="#" class="explore-button">🚀 Jelajahi Lebih Dalam ▼</a>
+    </div>
+
+    <script>
+      const starsContainer = document.querySelector(".stars-twinkle");
+      for (let i = 0; i < 150; i++) {
+        const star = document.createElement("span");
+        star.style.top = Math.random() * 100 + "%";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        starsContainer.appendChild(star);
+      }
+    </script>
+  </body>
+</html>
